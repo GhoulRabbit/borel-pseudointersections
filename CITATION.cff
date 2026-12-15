@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the version of the paper you used."
+type: software
+title: "Borel pseudointersections and hyperfiniteness"
+authors:
+  - family-names: "Nie"
+    given-names: "Zirun"
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-15"
+url: "https://ghoulrabbit.github.io/borel-pseudointersections/"
+repository-code: "https://github.com/GhoulRabbit/borel-pseudointersections"
+preferred-citation:
+  type: unpublished
+  title: "Borel pseudointersections and hyperfiniteness"
+  authors:
+    - family-names: "Nie"
+      given-names: "Zirun"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/borel-pseudointersections/tree/v1.0"
+  notes: "Preprint dated 15 December 2026."

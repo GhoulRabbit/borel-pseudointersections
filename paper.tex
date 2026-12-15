@@ -1,0 +1,436 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\Ps}{\mathrm{p}}
+\newcommand{\Bs}{\mathrm{b}}
+\newcommand{\Ts}{\mathrm{t}}
+\newcommand{\Co}{\mathcal C}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\Om}{\Omega}
+\newcommand{\idl}{\operatorname{lev}}
+\newcommand{\Pfin}{\operatorname{Prob}_{\mathrm{fin}}}
+\newcommand{\Var}{\operatorname{var}}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\hypersetup{pdftitle={Borel pseudointersections and hyperfiniteness},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries Borel pseudointersections and hyperfiniteness\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove that the Borel pseudointersection property of Coskey and Schneider characterizes hyperfiniteness of countable Borel equivalence relations. A single compact independent family suffices. For each ambient relation we assign one member to each point, once for all its Borel subequivalence relations. A subrelation is hyperfinite precisely when its classes admit Borel pseudointersections that agree modulo finite sets. For the same input, asymptotically equal probability distributions characterize Borel amenability. We give a sufficient condition for passing from distributions to point choices. The cost of moving mass is weighted by the size of the finite set it describes, and a uniform finite bound on the limiting cost suffices. The proof counts disjoint blocks on a path. We also show that Borel boundedness implies the tower property of Coskey and Schneider.
+
+\section{Choices on a countable class}
+
+A countable family of infinite subsets of $\N$ is \emph{centered} if every finite subfamily has infinite intersection. Writing the family as $A_1,A_2,\ldots$, choose
+\[
+                   a_n\in A_1\cap\cdots\cap A_n,\qquad a_n\ge n .
+\]
+The set $P=\{a_n:n\ge1\}$ is an infinite \emph{pseudointersection}. Thus $P\subseteq^* A_i$ for every $i$, where $\subseteq^*$ permits finitely many exceptions. Changing the enumeration can change infinitely many choices. This matters when every point in a class has its own enumeration of the same family.
+
+Throughout, $E$ is a countable Borel equivalence relation on a standard Borel space $X$. Write $P=^*Q$ when the symmetric difference is finite. The same notation for sequences means eventual equality. Let $\N=\{0,1,\ldots\}$ and index levels by positive integers.
+
+\emph{Property $\Ps$} of Coskey and Schneider \cite[Definition 4.6]{CS} requires the following. Given Borel maps $A_i:X\to[\N]^\omega$ such that the family $\{A_i(x):i\ge1\}$ is centered and depends only on $[x]_E$, there is a Borel map $x\mapsto P_x\in[\N]^\omega$ with
+\[
+                 P_x\subseteq^* A_i(x)\quad(i\ge1),\qquad
+                 xEy\ \Longrightarrow\ P_x=^*P_y .
+\]
+Here $[\N]^\omega$ denotes the space of infinite subsets of $\N$.
+
+The relation $E$ is \emph{hyperfinite} if it is an increasing union of Borel equivalence relations with finite classes. Coskey and Schneider proved that hyperfiniteness implies $\Ps$ \cite[Proposition 7.2]{CS}. In the discussion following their Figure~4 they asked which, if any, of their properties characterize hyperfiniteness.
+
+\begin{theorem}\label{t:p}
+A countable Borel equivalence relation has property $\Ps$ if and only if it is hyperfinite.
+\end{theorem}
+
+The proof in the new direction uses one particular family. A label at level $m$ lists at most $m$ colors. Suppose $m=3$ and a graph is colored so that distinct vertices at distance at most three have different colors. Any connected set of four vertices then uses four colors, even if it is a path whose endpoints are three edges apart. A single label shared by all vertices of a component bounds its size by three. Using the $m$th power of the graph gives the same conclusion at every level. The difficulty is that two points need only agree on a tail, and the start of that tail can vary from edge to edge. We retain edges only after agreement has begun.
+
+There is a second way of making the choices. Replace a single label by a probability distribution on labels, and require the total variation distance between the distributions at related points to tend to zero. For exactly the same family this gives Borel amenability (Theorem~\ref{t:prob}). We prove a criterion for returning to single labels in Section~\ref{s:cost}. The distinction is relevant to the open problem of whether every Borel amenable countable Borel equivalence relation is hyperfinite \cite{JKL}. Our criterion requires additional control of the mass assigned to large levels.
+
+Section~\ref{s:tower} treats a different restriction on the input. When the family can be indexed coherently modulo finite sets, Borel boundedness suffices. This applies in particular to towers. Theorem~\ref{t:p} leaves open the equivalence of Borel boundedness and hyperfiniteness \cite[Question 1.4]{CS}.
+
+\section{A single family for all subrelations}\label{s:graph}
+
+We construct a countable set $\Om$ of labels and a compact independent family $\Aa\subseteq 2^\Om$. Independence means that every finite pattern of membership and nonmembership in distinct members of $\Aa$ is realized by infinitely many labels. A fixed bijection identifies $\Om$ with $\N$.
+
+For $m\ge1$, let $D_m$ be a set of $(2m+1)^m$ colors and put
+\[
+ Z=\prod_{m\ge1}(D_m\times 2),\qquad C_m=\prod_{i=1}^m(D_i\times 2),\qquad
+ \Om_m=\{(m,S):S\subseteq C_m,\ 1\le\abs S\le m\}.
+\]
+Here $2=\{0,1\}$. Let $\Om=\bigcup_m\Om_m$ and let $\idl(m,S)=m$. For $z\in Z$ put
+\[
+       A(z)=\{(m,S)\in\Om:z\rest m\in S\},\qquad
+       \Aa=\{A(z):z\in Z\},
+\]
+where $z\rest m$ denotes the first $m$ entries of $z$. The map $z\mapsto A(z)$ is continuous. Given finitely many distinct $z$, their prefixes are distinct at every sufficiently large level. We can include exactly the desired prefixes in $S$. If none are desired, choose an unused prefix. This proves independence and injectivity, and compactness follows from compactness of $Z$.
+
+\subsection{Assigning colors}
+
+By the Lusin--Novikov theorem \cite[Theorem 18.10]{Kec}, $E$ off the diagonal is a countable union of graphs of Borel partial injections. Indeed, first decompose into graphs of partial functions, then apply the same decomposition to their inverses as relations. Let $G_m$ be the undirected graph given by the first $m$ injections. The graphs increase, have degree at most $2m$, and every distinct $E$-related pair eventually forms an edge. The closed ball of radius $m$ in $G_m$ has size at most $(2m+1)^m$, by counting walks with pauses.
+
+The graph joining pairs at distance between $1$ and $m$ in $G_m$ thus admits a Borel proper coloring $b_m:X\to D_m$ by \cite[Proposition 4.6]{KST}. Fix a Borel injection $u:X\to 2^{\N}$ and put
+\[
+        z_x=(b_m(x),u(x)(m-1))_{m\ge1},\qquad
+        c_m(x)=z_x\rest m,\qquad A_x=A(z_x).
+\]
+The map $x\mapsto A_x$ is a Borel injection. We shall use
+\begin{equation}\label{eq:color}
+         0<d_{G_m}(x,y)\le m\quad\Longrightarrow\quad c_m(x)\ne c_m(y).
+\end{equation}
+All choices up to this point depend on $E$ alone. In particular they are independent of the subrelation $F\subseteq E$ considered below.
+
+\begin{lemma}\label{l:component}
+For any Borel subequivalence relation $F\subseteq E$ and $\alpha=(m,S)\in\Om_m$, every component of $G_m\cap F$ on $\{x:\alpha\in A_x\}$ has size at most $\abs S$.
+\end{lemma}
+\begin{proof}
+A larger component contains a connected set of $\abs S+1$ vertices, obtained by adding adjacent vertices one at a time. All pairwise distances in $G_m$ on this set are at most $\abs S\le m$, contradicting \eqref{eq:color}.
+\end{proof}
+
+Write $T_\alpha^F(x)$ for this component when $\alpha\in A_x$. It is a Borel function of $x$ into the standard Borel space of finite subsets of $X$. Indeed paths of length at most $m-1$ suffice, and all the searches take place in finite Borel neighborhoods. We use the same observation for finite components elsewhere. In a locally finite Borel graph, connectivity is Borel by taking the union over all finite path lengths.
+
+\subsection{Recovering a finite exhaustion}
+
+\begin{theorem}\label{t:relative}
+For any Borel subequivalence relation $F\subseteq E$ the following are equivalent.
+\begin{enumerate}
+\item $F$ is hyperfinite.
+\item There is a Borel assignment of infinite sets $P_x\subseteq^* A_x$ with $P_x=^*P_y$ whenever $xFy$.
+\item There are Borel choices $a_n(x)\in\Om_n\cap A_x$ such that for every $xEy$,
+\[
+\begin{aligned}
+ xFy&\ \Longrightarrow\ a_n(x)=a_n(y) \text{ eventually},\\
+ \neg(xFy)&\ \Longrightarrow\ a_n(x)\notin A_y \text{ eventually}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (2) $\Rightarrow$ (1), replace $P_x$ by $P_x\cap A_x$. This changes each set only finitely. Write $P_x^{\ge n}$ for its restriction to levels at least $n$. Keep the edge $xy$ of $G_n\cap F$ if
+\[
+                         P_x^{\ge n}=P_y^{\ge n}.
+\]
+These graphs increase and exhaust all distinct pairs of $F$, since each level is finite and the two sets differ at only finitely many labels. On a component the common tail is infinite. Pick any $\alpha=(m,S)$ from it. The component lies inside one of the components of Lemma~\ref{l:component}, since $G_n\subseteq G_m$. Its size is at most $m$. The connectivity relations give the desired finite exhaustion.
+
+For (1) $\Rightarrow$ (3), let $R_k$ be an increasing finite exhaustion of $F$, starting with equality at $k=0$. For each $x$ let $B_n(x)$ be the largest of
+\[
+                  [x]_{R_k},\qquad 0\le k\le n,\quad \abs{[x]_{R_k}}\le n .
+\]
+These sets form a Borel partition. In fact any two intersecting classes from the list of all eligible classes are nested, and eligibility depends only on the class. The partitions coarsen with $n$ and eventually put each $F$-related pair together. For the last assertion, fix a class of some $R_k$ containing the pair and take $n$ at least its size and $k$.
+
+Let $L_n$ be connectivity in $G_n$ with edges confined to the sets $B_n(x)$. The $L_n$ increase to $F$, since distinct $F$-related points also become adjacent in $G_n$. Put
+\[
+                   a_n(x)=\bigl(n,\{c_n(z):zL_nx\}\bigr).
+\]
+At most $n$ colors are listed. These choices agree on each $L_n$-class. If $xEy$ and $\neg(xFy)$, then for all sufficiently large $n$ the vertex $y$ is adjacent to $x$ and lies outside $[x]_{L_n}$. Every vertex of this class can be reached from $x$ in at most $n-1$ steps. Its distance from $y$ lies between $1$ and $n$, so \eqref{eq:color} excludes $c_n(y)$ from the list.
+
+Finally (3) gives (2) by taking $P_x=\{a_n(x):n\ge1\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:p}]
+Apply $\Ps$ to a Borel enumeration, with repetitions allowed, of $\{A_y:yEx\}$ at $x$. Such an enumeration exists by Lusin--Novikov, and the family is centered by construction. Theorem~\ref{t:relative}(2) for $F=E$ gives hyperfiniteness.
+
+For the converse we include the argument of \cite[Proposition 7.2]{CS}. Let $R_n$ increase to $E$ with finite classes. For the given centered data choose the least integer $a_n(x)\ge n$ belonging to all $A_i(y)$ with $1\le i\le n$ and $yR_nx$. The intersection is infinite because the family is unchanged on an $E$-class. These Borel choices agree on $R_n$-classes. Their ranges at $x$ form the required pseudointersections.
+\end{proof}
+
+In Theorem~\ref{t:relative}(3), the set $P_x$ even satisfies $\abs{P_x\cap A_y}<\infty$ for $xEy$ with $\neg(xFy)$. Thus the same assignment $x\mapsto A_x$ tests every Borel subrelation, including ones with infinitely many classes inside an $E$-class.
+
+\section{Probability distributions on the same labels}\label{s:prob}
+
+For probability vectors $p,q$ on a countable set write
+\[
+           d_{\TV}(p,q)=\tfrac12\sum_a\abs{p(a)-q(a)}
+                      =\sum_a\pos{p(a)-q(a)} .
+\]
+Here $t_+=\max(t,0)$. We call $F$ \emph{Borel amenable} if there are Borel assignments $x\mapsto p_n^x$ of probability vectors on $[x]_F$ such that
+\[
+                  d_{\TV}(p_n^x,p_n^y)\longrightarrow0
+                  \qquad\text{for every }xFy.
+\]
+This is \emph{$1$-amenability} in the terminology of Jackson, Kechris and Louveau \cite[Definitions 2.11 and 2.12]{JKL}. They also use “Borel-amenable” for convergence along some Borel filter. Throughout this paper we use ordinary convergence for each related pair, corresponding to the Fréchet filter $\mathrm{Fr}_1$.
+
+We may assume each vector has finite support. Enumerate the class without double counting mass and restrict to an initial segment of mass at least $1-1/(n+1)$, then normalize. This changes the distance between two vectors by at most $2/(n+1)$.
+
+\begin{theorem}\label{t:prob}
+Keep the assignment $x\mapsto A_x$ of Section~\ref{s:graph}. A Borel subequivalence relation $F\subseteq E$ is Borel amenable if and only if there are Borel maps $q_n:X\to\Pfin(\Om)$ with
+\begin{equation}\label{eq:prob}
+ \supp q_n(x)\subseteq A_x\cap\{\alpha:\idl(\alpha)\ge n\},\qquad
+ d_{\TV}(q_n(x),q_n(y))\longrightarrow0\quad(xFy).
+\end{equation}
+Here $\Pfin$ denotes finitely supported probability measures. The witnesses may be chosen so that if $xEy$ and $\neg(xFy)$, then $\supp q_n(x)\cap A_y=\varnothing$ for all sufficiently large $n$.
+\end{theorem}
+
+In \eqref{eq:prob}, restricting to point masses gives precisely hyperfiniteness. Indeed two point masses at distance less than one are equal, and a sequence of choices escaping to higher levels has infinite range. Theorem~\ref{t:relative} applies in both directions.
+
+The step from an approximately invariant distribution on points to a distribution on labels requires some care. Sampling a point $w$ in the class need not tell us where the sample was taken. Many different points can assign positive mass to $w$. We attach to $w$ a finite ball that contains the starting point. Randomizing its radius makes the cost of changing the starting point small.
+
+\begin{proof}
+First suppose $F$ is Borel amenable and take finite support witnesses $p_n^x$. Equip each $F$-class with a Borel integer-valued metric $d$ having finite balls. To obtain one, assign each edge of $F$ its first level of appearance in $G_m$ as length and take shortest path distance. An edge of length at most $k$ belongs to $G_k$, so a ball of radius $k$ lies in a finite $G_k$-ball of the same radius. The distance tests are Borel by the finite path description.
+
+Draw $w$ with law $p_n^x$ and, given $w$, draw $k$ uniformly from
+\[
+                  d(w,x),\,d(w,x)+1,\ldots,d(w,x)+n-1 .
+\]
+Let $D$ be the closed $d$-ball of radius $k$ at $w$. Choose the least $m\ge\max(2,n,\abs D)$ for which every two distinct points of $D$ are adjacent in $G_m$, and output
+\begin{equation}\label{eq:ball}
+                  \alpha=(m,\{c_m(v):v\in D\}).
+\end{equation}
+The rule depends on $n,w,k$ alone. The choice exists since $D$ is finite. All operations are Borel, and the law $q_n(x)$ has finite support. Since $x\in D$, every output belongs to $A_x$. If $xG_ny$ and $\neg(xFy)$, then $y\notin D$ and every member of $D$ has $G_m$-distance at most two from $y$. Consequently its color differs from $c_m(y)$ and $\alpha\notin A_y$.
+
+For $xFy$ and fixed $w$ the two possible intervals of radii have their initial points at distance at most $d(x,y)$. The total variation distance of the uniform laws is at most $d(x,y)/n$. Changing first the distribution of $w$ and then that of the radius gives
+\[
+ d_{\TV}(q_n(x),q_n(y))
+ \le d_{\TV}(p_n^x,p_n^y)+d(x,y)/n .
+\]
+This proves \eqref{eq:prob}.
+
+Conversely, given $q_n$ as in \eqref{eq:prob}, replace each label $\alpha$ at $x$ by the uniform distribution on $T_\alpha^F(x)$ from Lemma~\ref{l:component}. The mixture is a Borel probability vector on $[x]_F$. For fixed distinct $xFy$ and all large $n$ the pair forms an edge of $G_n$. Any label in both supports then places $x,y$ in the same component, since its level is at least $n$. All the mass common to the two label distributions gives identical contributions. The distance of the mixtures is therefore at most $d_{\TV}(q_n(x),q_n(y))$ for these $n$.
+\end{proof}
+
+\begin{corollary}\label{c:all}
+A countable Borel equivalence relation $F$ is Borel amenable if and only if for every centered input $(A_i(x))_{i\ge1}$ in the definition of $\Ps$ for $F$, there are Borel probability vectors $\nu_n^x$ of finite support on $\N$ such that
+\[
+  \supp\nu_n^x\subseteq[n,\infty)\cap\bigcap_{i=1}^n A_i(x),
+  \qquad d_{\TV}(\nu_n^x,\nu_n^y)\longrightarrow0\quad(xFy).
+\]
+\end{corollary}
+\begin{proof}
+In the forward direction repeat the ball construction, replacing \eqref{eq:ball} by the least integer at least $n$ belonging to every $A_i(v)$ with $v\in D$ and $1\le i\le n$. All of these sets belong to one centered family, and the same estimate for the radii applies.
+
+Conversely take $E=F$ in Section~\ref{s:graph} and identify $\Om$ with $\N$. Let $y_i(x)$ enumerate $[x]_F$ in a Borel way with $y_1(x)=x$. Use the sets $A_{y_i(x)}$ in odd positions $2i-1$ and the tails $\{\alpha:\idl(\alpha)\ge i\}$ in even positions $2i$. This is a centered input whose range is constant on each $F$-class. The vectors $\nu_{2n}^x$ now satisfy \eqref{eq:prob}.
+\end{proof}
+
+\subsection{Random finite equivalence relations}
+
+Elek and Timár \cite[Theorem 1]{ET} give a randomized characterization of uniform Borel amenability for bounded degree Borel graphs. Here we work with arbitrary countable Borel equivalence relations. Convergence is tested separately on each related pair. The class sizes are finite and may depend on the point and the random parameter.
+
+\begin{corollary}\label{c:random}
+A countable Borel equivalence relation $F$ is Borel amenable if and only if on some standard probability space $(W,\lambda)$ there are jointly Borel families of finite Borel equivalence relations $R_n^w\subseteq F$ with
+\[
+              \lambda\{w:xR_n^wy\}\longrightarrow1
+              \quad\text{for each }xFy.
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{t:prob} with $E=F$. Give the countably many labels independent exponential clocks $U_\alpha$ of rate one. For a finite support distribution $p$ choose a label $a(p)$ minimizing $U_\alpha/p(\alpha)$ over its support, breaking ties by a fixed enumeration. For any common label $\alpha$ of $p,q$, conditioning on $U_\alpha$ and integrating gives
+\[
+\Pr(a(p)=a(q)=\alpha)
+=\frac{1}{\displaystyle\sum_\beta
+           \max\left(\frac{p(\beta)}{p(\alpha)},\frac{q(\beta)}{q(\alpha)}\right)}
+\ge\frac{\min(p(\alpha),q(\alpha))}{1+d_{\TV}(p,q)} .
+\]
+Each other clock must exceed $U_\alpha$ times the corresponding maximum. The inequality follows by summing the larger masses, whose sum is $1+d_{\TV}(p,q)$. Summing over the common labels gives an agreement probability of at least $(1-d_{\TV}(p,q))/(1+d_{\TV}(p,q))$. Thus disagreement has probability at most $2d_{\TV}(p,q)$.
+
+Use the same clocks at all points. Take connectivity in $G_n$ along edges on which $a(q_n(x))$ agrees. Every component has a common label of level at least $n$, so is finite by Lemma~\ref{l:component}. The construction is jointly Borel. Each fixed distinct $F$-related pair eventually forms an edge of $G_n$, and the preceding bound gives the convergence.
+
+In the reverse direction average the uniform distributions on $[x]_{R_n^w}$ over $w$. Their averages are Borel probability vectors on the $F$-classes. The distance for $x,y$ is bounded by $\lambda\{w:\neg(xR_n^wy)\}$.
+\end{proof}
+
+\section{The cost of changing a finite set}\label{s:cost}
+
+If two uniform distributions on intervals of length $M$ differ by a translation of one step, their total variation distance is $1/M$. The mass that changes is small, but the intervals can travel arbitrarily far. To measure this effect we charge each newly assigned unit of mass the size of the set to which it is assigned.
+
+For each $x$ let $\mathcal D_x$ be the collection of finite subsets of $[x]_F$ containing $x$. Given Borel probability assignments $p_j^x$ on $\mathcal D_x$, extend the vectors by zero to all finite subsets of the class. For $xFy$ set
+\begin{equation}\label{eq:cost}
+          D_j(x,y)=\sum_T\abs T\,\pos{p_j^y(T)-p_j^x(T)} .
+\end{equation}
+This directional cost satisfies the triangle inequality because $(a+b)_+\le a_++b_+$. The order of the two arguments will matter.
+
+\begin{theorem}\label{t:cost}
+A countable Borel equivalence relation $F$ is hyperfinite if and only if there exist Borel probability assignments $p_j^x$ on $\mathcal D_x$ such that
+\begin{equation}\label{eq:costlim}
+ d_{\TV}(p_j^x,p_j^y)\longrightarrow0\quad(xFy),\qquad
+               \sup_{xFy}\limsup_{j\to\infty}D_j(x,y)<\infty .
+\end{equation}
+\end{theorem}
+
+The bound is uniform over related pairs. The time after which a particular pair obeys a larger bound can depend on the pair. The first moments may even be infinite. Total variation convergence is essential here. Point masses on $\{x\}$ have cost one on every distinct pair for any relation. A positive limiting bound in \eqref{eq:costlim} is allowed. We will use long blocks of vertices to make its contribution small.
+
+\begin{lemma}\label{l:blocks}
+Let $H$ be a locally finite graph. Suppose each vertex $x$ has a probability vector $p^x$ on finite vertex sets containing $x$. Use \eqref{eq:cost} to define $D$ from these vectors. Suppose that whenever two vertices $x,y$ have $H$-distance at most $r$, a positive integer, we have
+\[
+                  d_{\TV}(p^x,p^y)\le\frac{1}{4r},
+                  \qquad D(x,y)\le L
+                  \quad\text{with }L<3r/4 .
+\]
+Then all components of $H$ are finite.
+\end{lemma}
+\begin{proof}
+An infinite component would contain an infinite simple path by local finiteness. Divide it into disjoint successive blocks $B_0,B_1,\ldots$ of $r$ vertices. Let $v_i$ be the first vertex of $B_i$. A set drawn from $p^{v_i}$ contains all of $B_i$ with probability at least $3/4$. In fact each $u\in B_i$ is present with probability one under $p^u$, so its probability of being missed under $p^{v_i}$ is at most $1/(4r)$.
+
+A fixed set $T$ contains at most $\abs T/r$ complete blocks. For any $i<N$,
+\[
+                p^{v_i}(T)
+         \le p^{v_0}(T)+\sum_{h=0}^{N-2}
+                         \pos{p^{v_{h+1}}(T)-p^{v_h}(T)} .
+\]
+Among the first $N$ blocks, the number contained in $T$ is at most $b_N(T)=\min(N,\abs T/r)$. Use this bound for the initial term and $\abs T/r$ for the increments. Consecutive first vertices are at distance at most $r$. Summing over $T$ gives
+\[
+\begin{aligned}
+ \frac{3N}{4}
+ &\le \sum_{i=0}^{N-1}\sum_{T\supseteq B_i}p^{v_i}(T)\\
+ &\le \sum_T b_N(T)p^{v_0}(T)
+                  + \frac{1}{r}\sum_{h=0}^{N-2}D(v_h,v_{h+1})\\
+ &\le \sum_T b_N(T)p^{v_0}(T)+\frac{(N-1)L}{r}.
+\end{aligned}
+\]
+Divide by $N$. Since $0\le b_N(T)/N\le1$ and each $T$ is finite, dominated convergence makes the first term tend to zero. This would give $3/4\le L/r$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cost}]
+A finite exhaustion provides point masses on the finite classes, which agree eventually on every related pair. Conversely choose a positive $K$ strictly above the supremum in \eqref{eq:costlim}, and choose an integer $r>4K$.
+
+Write $J_m=G_m\cap F$ using the graphs constructed in Section~\ref{s:graph}, and let $J_0$ be empty. For each $x$ let $\ell_j(x)$ be the largest $m\le j$ such that for every $z$ at $J_m$-distance at most $r$ from $x$,
+\[
+ \max\{D_j(x,z),D_j(z,x)\}<K,\qquad
+ d_{\TV}(p_j^x,p_j^z)<\frac{1}{8r}.
+\]
+This is Borel, since sums over a countable class and its finite subsets are Borel, and the ball is finite. For each fixed $m$ the conditions hold eventually at $x$ by \eqref{eq:costlim}. Thus $\ell_j(x)\to\infty$ at every $x$.
+
+Form $H_j$ by retaining the pairs $xy$ that are edges of $J_{\min(\ell_j(x),\ell_j(y))}$. To check Lemma~\ref{l:blocks}, take any $H_j$-path of length at most $r$ and a vertex $v$ of maximal level on that path. Every edge on the path belongs to $J_{\ell_j(v)}$. The entire path therefore lies in the ball tested at $v$. The triangle inequalities through $v$ give cost at most $2K$ and total variation distance at most $1/(4r)$ between the endpoints. The lemma applies with $L=2K$, so $H_j$ has finite components.
+
+Every distinct $F$-related pair is an edge of $H_j$ eventually. The graphs $\bigcap_{j\ge n}H_j$ increase with $n$ and have finite components because each is contained in $H_n$. Their connectivity relations exhaust $F$.
+\end{proof}
+
+\begin{corollary}\label{c:weighted}
+In Theorem~\ref{t:prob}, $F$ is hyperfinite if and only if there are Borel $q_n:X\to\Pfin(\Om)$ satisfying the support condition in \eqref{eq:prob} and
+\[
+ \sup_{xFy}\limsup_{n\to\infty}
+        \sum_{\alpha\in\Om}\idl(\alpha)\,
+          \pos{q_n(y)(\alpha)-q_n(x)(\alpha)}<\infty .
+\]
+\end{corollary}
+\begin{proof}
+For hyperfinite $F$, use the point masses from Theorem~\ref{t:relative}. Conversely the weighted sum is at least $n\,d_{\TV}(q_n(x),q_n(y))$ by the support condition. Thus total variation tends to zero for each related pair. Push each label to the finite set $T_\alpha^F(x)$ itself. For a fixed related pair and all sufficiently large $n$, a label common to both supports has the same image at both points. The pushforward therefore decreases total variation distance. It also bounds the cost \eqref{eq:cost} by the displayed sum, since positive parts are subadditive and $\abs{T_\alpha^F(x)}\le\idl(\alpha)$. Apply Theorem~\ref{t:cost}.
+\end{proof}
+
+\begin{corollary}\label{c:weighted-random}
+Let $(W,\lambda)$ be a standard probability space. For each $n$ let $R_n^w\subseteq F$ be a jointly Borel family of finite Borel equivalence relations as in Corollary~\ref{c:random}. Suppose both conditions hold.
+\begin{align}
+              \lambda\{w:xR_n^wy\}&\longrightarrow1
+              \qquad\text{for every }xFy,\label{eq:merge}\\
+ \sup_{xFy}\limsup_n
+     \int_{\{w:\neg(xR_n^wy)\}}\abs{[y]_{R_n^w}}\,d\lambda(w)&<\infty .\label{eq:expected}
+\end{align}
+Then $F$ is hyperfinite.
+\end{corollary}
+\begin{proof}
+Take $p_n^x$ to be the law of the random class $[x]_{R_n^w}$. The classes of $x$ and $y$ coincide on the event $xR_n^wy$. Using the same $w$ at both points gives
+\[
+ d_{\TV}(p_n^x,p_n^y)\le1-\lambda\{w:xR_n^wy\}\longrightarrow0
+                  \qquad(xFy).
+\]
+For each finite set $T$, the positive part of $p_n^y(T)-p_n^x(T)$ is at most the probability that $[y]_{R_n^w}=T$ and $x,y$ are separated. Multiplying by $\abs T$ and summing over $T$ bounds $D_n(x,y)$ by the integral in \eqref{eq:expected}. Theorem~\ref{t:cost} now applies.
+\end{proof}
+
+The convergence hypothesis \eqref{eq:merge} is essential. For any $F$, the partition into singletons has integral at most one in \eqref{eq:expected}, while distinct points always remain separated.
+
+To see how the uniform bound can fail even under pairwise convergence, partition $\mathbb Z$ into intervals of length $n$ with a uniformly random offset modulo $n$. For fixed $x,y$ the separation probability is $\min(1,\abs{x-y}/n)$. The integral in \eqref{eq:expected} tends to $\abs{x-y}$, which is unbounded over all pairs. This particular sequence witnesses the probability conclusion, but the bound in \eqref{eq:expected} fails. The orbit relation here is hyperfinite and also admits other witnesses satisfying that bound.
+
+\section{Towers and Borel boundedness}\label{s:tower}
+
+Boykin and Jackson \cite{BJ} call $E$ \emph{Borel bounded} if for every Borel $f:X\to\N^{\N}$ there exists a Borel $h:X\to\N^{\N}$ such that
+\[
+                   f(x)\le^* h(x),\qquad xEy\ \Longrightarrow\ h(x)=^*h(y).
+\]
+Here $\le^*$ means coordinatewise inequality for all sufficiently large indices. This is property $\Bs$ in \cite{CS}.
+
+For a centered family, the elementary diagonal choice at the start of the paper uses a fixed enumeration. Borel boundedness allows the $i$th sets at related points to differ on finitely many integers, with no fixed bound on the exceptions.
+
+\begin{proposition}\label{p:indexed}
+Suppose $E$ is Borel bounded, and $C_i:X\to[\N]^\omega$ are Borel maps such that $\{C_i(x):i\ge1\}$ is centered for each $x$ and
+\[
+                   xEy\ \Longrightarrow\ C_i(x)=^* C_i(y)
+                   \quad\text{for every }i.
+\]
+There are Borel integers $a_n(x)\ge n$ in $\bigcap_{i\le n}C_i(x)$ such that $a_n(x)=a_n(y)$ eventually for each $xEy$.
+\end{proposition}
+\begin{proof}
+Using $G_n$ from Section~\ref{s:graph}, let
+\[
+ f(x)(n)=1+\max\left(\{0\}\cup
+       \bigcup_{\substack{yG_nx\\1\le i\le n}} \bigl(C_i(x)\triangle C_i(y)\bigr)\right).
+\]
+The union is finite by the hypotheses and the degree bound. Apply Borel boundedness to $f$ and let $a_n(x)$ be the least member of $\bigcap_{i\le n}C_i(x)$ at least $\max\{n,h(x)(n)\}$. The intersection is infinite. For fixed distinct $xEy$ we eventually have $xG_ny$ and $h(x)(n)=h(y)(n)\ge f(x)(n)$. Above that threshold the two intersections agree, which gives equality of the choices.
+\end{proof}
+
+\Needspace{24\baselineskip}A tower here is a family whose distinct classes modulo finite sets are well-ordered by reverse almost inclusion. In the tower property $\Ts$ of \cite[Definition 4.6]{CS} the centered families in the definition of $\Ps$ are restricted to towers.
+
+\begin{theorem}\label{t:t}
+Every Borel bounded countable Borel equivalence relation has property $\Ts$.
+\end{theorem}
+\begin{proof}
+Let $(A_i(x))_{i\ge1}$ enumerate the given tower at $x$. Retain only the first index of each class modulo finite sets. On the retained indices the strict relation
+\[
+             i\prec_x j\quad\Longleftrightarrow\quad
+       A_j(x)\subseteq^* A_i(x)\ \text{ and }\ A_i(x)\not\subseteq^* A_j(x)
+\]
+is a well-order. The domains and orders are Borel in $x$. By the boundedness theorem for analytic families of well-orders \cite[Section 31]{Kec}, their order types are bounded by a single countable ordinal $\xi$.
+
+List the ordinals below $\xi$ in a sequence, increasing $\xi$ if necessary to make it infinite. For a listed ordinal $\beta$ take the set at rank $\beta$ if the rank occurs, and $\N$ otherwise. These choices are Borel. Indeed by transfinite recursion through the fixed countable bound, each rank is obtained by taking the least remaining element after all earlier ranks have been removed. The tests involve only countably many indices and earlier ranks.
+
+On related points the underlying family is identical. The class modulo finite sets at each rank is therefore identical, even though the representative at that rank may change. The new sequence meets the hypotheses of Proposition~\ref{p:indexed}. Its diagonal choices have infinite range at each point, agree eventually on every related pair, and give a pseudointersection of every original set because each original set is equal modulo finite sets to one of the ranked representatives.
+\end{proof}
+
+\Needspace{26\baselineskip}\section*{Acknowledgment}
+I thank Astra, the AI assistant in OpenAI Codex, for finding the question in Coskey and Schneider's diagram and developing the arguments in this paper. Astra devised the coloring construction, extended it to subrelations and probability distributions, and found the block estimate. The same argument sharpened the result when Astra noticed that counting only the first $N$ blocks removes a moment assumption. Astra also carried out the literature search, checked the proofs in separate passes, and drafted and revised the manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{BJ}
+C. M. Boykin and S. Jackson,
+\href{https://doi.org/10.1090/conm/425/08121}{Borel boundedness and the lattice rounding property},
+\emph{Contemp. Math.} \textbf{425} (2007), 113--126.
+
+\bibitem{CS}
+S. Coskey and S. Schneider,
+\href{https://doi.org/10.1002/malq.201400111}{Cardinal characteristics and countable Borel equivalence relations},
+\emph{Math. Logic Quart.} \textbf{63} (2017), 211--227.
+\href{https://arxiv.org/abs/1103.2312v4}{arXiv:1103.2312v4}.
+
+\bibitem{ET}
+G. Elek and Á. Timár,
+\href{https://arxiv.org/abs/2408.12565v5}{Uniform Borel amenability},
+arXiv:2408.12565v5 (2026).
+
+\bibitem{JKL}
+S. Jackson, A. S. Kechris and A. Louveau,
+\href{https://doi.org/10.1142/S0219061302000138}{Countable Borel equivalence relations},
+\emph{J. Math. Log.} \textbf{2} (2002), 1--80.
+
+\bibitem{Kec}
+A. S. Kechris, \emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics \textbf{156}, Springer, New York, 1995.
+
+\bibitem{KST}
+A. S. Kechris, S. Solecki and S. Todorcevic,
+\href{https://doi.org/10.1006/aima.1998.1771}{Borel chromatic numbers},
+\emph{Adv. Math.} \textbf{141} (1999), 1--44.
+
+\end{thebibliography}
+\end{document}
