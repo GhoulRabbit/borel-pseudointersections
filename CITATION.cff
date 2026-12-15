@@ -6,8 +6,8 @@ authors:
   - family-names: "Nie"
     given-names: "Zirun"
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "1.0"
-date-released: "2026-12-15"
+version: "2.0"
+date-released: "2026-12-16"
 url: "https://ghoulrabbit.github.io/borel-pseudointersections/"
 repository-code: "https://github.com/GhoulRabbit/borel-pseudointersections"
 preferred-citation:
@@ -17,6 +17,6 @@ preferred-citation:
     - family-names: "Nie"
       given-names: "Zirun"
   year: 2026
-  version: "1.0"
-  url: "https://github.com/GhoulRabbit/borel-pseudointersections/tree/v1.0"
-  notes: "Preprint dated 15 December 2026."
+  version: "2.0"
+  url: "https://github.com/GhoulRabbit/borel-pseudointersections/tree/v2.0"
+  notes: "Preprint dated 16 December 2026. First version dated 15 December 2026 at https://github.com/GhoulRabbit/borel-pseudointersections/tree/b3820c9c4856e832ccdb4e06ea85c786165493de."

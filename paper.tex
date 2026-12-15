@@ -38,11 +38,11 @@
 {\fontsize{18bp}{22bp}\selectfont\bfseries Borel pseudointersections and hyperfiniteness\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+16 December 2026 \quad Version 2.0
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove that the Borel pseudointersection property of Coskey and Schneider characterizes hyperfiniteness of countable Borel equivalence relations. A single compact independent family suffices. For each ambient relation we assign one member to each point, once for all its Borel subequivalence relations. A subrelation is hyperfinite precisely when its classes admit Borel pseudointersections that agree modulo finite sets. For the same input, asymptotically equal probability distributions characterize Borel amenability. We give a sufficient condition for passing from distributions to point choices. The cost of moving mass is weighted by the size of the finite set it describes, and a uniform finite bound on the limiting cost suffices. The proof counts disjoint blocks on a path. We also show that Borel boundedness implies the tower property of Coskey and Schneider.
+We prove that the Borel pseudointersection property of Coskey and Schneider characterizes hyperfiniteness of countable Borel equivalence relations. A single compact independent family suffices. For each ambient relation we assign one member to each point, once for all its Borel subequivalence relations. A subrelation is hyperfinite precisely when its classes admit Borel pseudointersections that agree modulo finite sets. The pseudointersection tests are formalized in Lean from measurable enumerations of the classes. For the same input, asymptotically equal probability distributions characterize Borel amenability. We give a sufficient condition for passing from distributions to point choices. The cost of moving mass is weighted by the size of the finite set it describes, and a uniform finite bound on the limiting cost suffices. The proof counts disjoint blocks on a path. We also show that Borel boundedness implies the tower property of Coskey and Schneider.
 
 \section{Choices on a countable class}
 
@@ -64,7 +64,7 @@ Here $[\N]^\omega$ denotes the space of infinite subsets of $\N$.
 The relation $E$ is \emph{hyperfinite} if it is an increasing union of Borel equivalence relations with finite classes. Coskey and Schneider proved that hyperfiniteness implies $\Ps$ \cite[Proposition 7.2]{CS}. In the discussion following their Figure~4 they asked which, if any, of their properties characterize hyperfiniteness.
 
 \begin{theorem}\label{t:p}
-A countable Borel equivalence relation has property $\Ps$ if and only if it is hyperfinite.
+For countable Borel equivalence relations, $\Ps$ is equivalent to hyperfiniteness.
 \end{theorem}
 
 The proof in the new direction uses one particular family. A label at level $m$ lists at most $m$ colors. Suppose $m=3$ and a graph is colored so that distinct vertices at distance at most three have different colors. Any connected set of four vertices then uses four colors, even if it is a path whose endpoints are three edges apart. A single label shared by all vertices of a component bounds its size by three. Using the $m$th power of the graph gives the same conclusion at every level. The difficulty is that two points need only agree on a tail, and the start of that tail can vary from edge to edge. We retain edges only after agreement has begun.
@@ -91,9 +91,22 @@ where $z\rest m$ denotes the first $m$ entries of $z$. The map $z\mapsto A(z)$ i
 
 \subsection{Assigning colors}
 
-By the Lusin--Novikov theorem \cite[Theorem 18.10]{Kec}, $E$ off the diagonal is a countable union of graphs of Borel partial injections. Indeed, first decompose into graphs of partial functions, then apply the same decomposition to their inverses as relations. Let $G_m$ be the undirected graph given by the first $m$ injections. The graphs increase, have degree at most $2m$, and every distinct $E$-related pair eventually forms an edge. The closed ball of radius $m$ in $G_m$ has size at most $(2m+1)^m$, by counting walks with pauses.
+By the Lusin--Novikov theorem \cite[Theorem 18.10]{Kec}, $E$ is a countable union of graphs of Borel partial maps. Extend each by the identity off its domain. The resulting maps $f_0,f_1,\ldots$ enumerate $[x]_E$ at each $x$, with repetitions allowed.
 
-The graph joining pairs at distance between $1$ and $m$ in $G_m$ thus admits a Borel proper coloring $b_m:X\to D_m$ by \cite[Proposition 4.6]{KST}. Fix a Borel injection $u:X\to 2^{\N}$ and put
+Joining $x$ to its first $m$ values could give a vertex infinitely many neighbors. We require the two occurrences to be mutual. Put $U_m(x)=\{f_i(x):i<m\}$ and define
+\[
+      xG_m y\quad\Longleftrightarrow\quad
+      x\ne y,\quad y\in U_m(x),\quad x\in U_m(y).
+\]
+The graphs increase, their degrees are at most $m$, and each distinct related pair eventually forms an edge. A list of $d_m=(m+1)^m$ Borel maps covers the closed ball of radius $m$ at every point. Take all compositions of length $m$ from the first $m$ maps and the identity. Some values on the list may lie outside the ball.
+
+We need a Borel proper coloring of the graph joining distinct vertices at distance at most $m$ in $G_m$. The bounded-degree coloring theorem \cite[Proposition 4.6]{KST} gives one. We give a direct construction from the list, since the same proof will work with only a measurable enumeration and a countable separating family.
+
+Fix a Borel injection $u:X\to 2^{\N}$. Assign to $x$ the shortest prefix of $u(x)$ that distinguishes it from every other point on its list. This prefix exists by finiteness. It depends Borelly on $x$, since each proposed length requires finitely many Borel tests. Enumerate the finite binary strings. The vertices assigned a given string form an independent set in the graph to be colored.
+
+Initially give every vertex color zero. At the step for a string, recolor all vertices assigned that string. Give each the least color in $\{0,\ldots,d_m\}$ absent from the current colors of its list. At least one color is available. Each step is Borel, and each point is recolored just once. Of two vertices at distance between $1$ and $m$, the later one sees and avoids the final color of the earlier one. The resulting map $b_m$ is Borel by the countable partition into strings. It takes values in $D_m$ since $d_m+1\le(2m+1)^m$.
+
+Put
 \[
         z_x=(b_m(x),u(x)(m-1))_{m\ge1},\qquad
         c_m(x)=z_x\rest m,\qquad A_x=A(z_x).
@@ -229,7 +242,7 @@ Conversely take $E=F$ in Section~\ref{s:graph} and identify $\Om$ with $\N$. Let
 
 Elek and Timár \cite[Theorem 1]{ET} give a randomized characterization of uniform Borel amenability for bounded degree Borel graphs. Here we work with arbitrary countable Borel equivalence relations. Convergence is tested separately on each related pair. The class sizes are finite and may depend on the point and the random parameter.
 
-\begin{corollary}\label{c:random}
+\Needspace{7\baselineskip}\begin{corollary}\label{c:random}
 A countable Borel equivalence relation $F$ is Borel amenable if and only if on some standard probability space $(W,\lambda)$ there are jointly Borel families of finite Borel equivalence relations $R_n^w\subseteq F$ with
 \[
               \lambda\{w:xR_n^wy\}\longrightarrow1
@@ -397,8 +410,16 @@ List the ordinals below $\xi$ in a sequence, increasing $\xi$ if necessary to ma
 On related points the underlying family is identical. The class modulo finite sets at each rank is therefore identical, even though the representative at that rank may change. The new sequence meets the hypotheses of Proposition~\ref{p:indexed}. Its diagonal choices have infinite range at each point, agree eventually on every related pair, and give a pseudointersection of every original set because each original set is equal modulo finite sets to one of the ranked representatives.
 \end{proof}
 
-\Needspace{26\baselineskip}\section*{Acknowledgment}
-I thank Astra, the AI assistant in OpenAI Codex, for finding the question in Coskey and Schneider's diagram and developing the arguments in this paper. Astra devised the coloring construction, extended it to subrelations and probability distributions, and found the block estimate. The same argument sharpened the result when Astra noticed that counting only the first $N$ blocks removes a moment assumption. Astra also carried out the literature search, checked the proofs in separate passes, and drafted and revised the manuscript.
+\Needspace{21\baselineskip}\section*{Scope of the formal proofs}
+
+The arguments for Theorems~\ref{t:p} and~\ref{t:relative} use standard Borelness in two places. A countable family of measurable sets separates points, and Lusin--Novikov supplies a measurable enumeration of each class. The two equivalences still hold on any measurable space with these two properties, with measurability in the product $\sigma$-algebra for relations. In particular, to test for a path of prescribed length starting at $x$, one can quantify over indices in the enumeration of $[x]_E$. The same device tests whether a finite list of indices covers a given finite class. All such tests use countable unions and intersections.
+
+The \href{https://github.com/GhoulRabbit/borel-pseudointersections/tree/v2.0/lean}{Lean proofs} take a countably separated measurable space and a covering of $E$ by graphs of measurable partial maps on measurable domains. They extend the maps by the identity, construct the colorings above and verify both directions of Theorem~\ref{t:p}. They also verify compactness and independence of the family, the component bound of Lemma~\ref{l:component} and all three implications in Theorem~\ref{t:relative}, including exclusion across different $F$-classes. The proof of Lusin--Novikov itself and Sections~\ref{s:prob}--\ref{s:tower} lie outside this verification.
+
+The formalization codes labels injectively by natural numbers. Unused numbers belong to no row. Restricting a pseudointersection to its row removes at most finitely many numbers and hence removes all unused codes. The \href{https://github.com/GhoulRabbit/borel-pseudointersections/blob/v2.0/lean/verification.txt}{verification record} gives the dependencies of the named proofs. The \href{https://github.com/GhoulRabbit/borel-pseudointersections/tree/b3820c9c4856e832ccdb4e06ea85c786165493de}{first version} used partial injections to construct the graphs and invoked the bounded-degree coloring theorem directly.
+
+\Needspace{25\baselineskip}\section*{Acknowledgment}
+I thank Astra, the AI assistant in OpenAI Codex, for finding the question in Coskey and Schneider's diagram and developing the arguments in this paper. Astra devised the coloring construction, extended it to subrelations and probability distributions, and found the block estimate. The same argument sharpened the result when Astra noticed that counting only the first $N$ blocks removes a moment assumption. Astra also carried out the literature search, checked the proofs in separate passes, and drafted and revised the manuscript. For this revision Astra replaced the partial injections by mutual occurrences in a single enumeration, gave the direct coloring argument and wrote and checked the Lean proofs.
 
 \begin{thebibliography}{9}
 

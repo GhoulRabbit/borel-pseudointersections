@@ -1,11 +1,24 @@
 # Verification and scope
 
-The mathematical checks below are direct arguments. There is no machine formalization in this version.
+The results in Sections 1 and 2 have formal proofs with an explicit input described below. The arguments and numerical tests for the later sections remain separate.
+
+## Lean verification in version 2.0
+
+Theorems 1.1 and 2.2 hold on any countably separated measurable space equipped with a measurable enumeration of the ambient classes. The Lean proofs start with the partial maps supplied by Lusin–Novikov. They construct the finite colorings, verify compactness and independence of the family, and prove both equivalences, including exclusion across different subrelation classes. The proof of Lusin–Novikov itself and Sections 3–5 on probability distributions, weighted discrepancies and towers are outside the formalization.
+
+The [first public version](https://github.com/GhoulRabbit/borel-pseudointersections/tree/b3820c9c4856e832ccdb4e06ea85c786165493de) is fixed at commit `b3820c9c4856e832ccdb4e06ea85c786165493de`. It used two applications of Lusin–Novikov to obtain partial injections and cited the bounded-degree coloring theorem. The revised argument uses just the measurable partial maps whose graphs cover E. Each map is extended by the identity. Requiring reciprocal occurrences among the first m values gives degree at most m. The formal graph allows loops, which leave connectivity and distances between distinct points unchanged. A list of at most (m+1)^m measurable maps covers each radius-m ball. A greedy recoloring by prefixes fits the original palette of (2m+1)^m colors.
+
+* [PBridge](lean/PBridge.lean) checks Definition 4.6 in the measurable space of sequences of infinite subsets of the naturals. The ranges of the sequences agree on each class, and repetitions may differ. `Pseudo.pseudointersections_iff_hyperfinite` gives Theorem 1.1 in this formulation. Product measurability, finite classes, monotonicity and exact exhaustion are all required.
+* [PWalk](lean/PWalk.lean) proves the component bound with no supposition that a component is finite. [PRecover](lean/PRecover.lean) uses actual tail agreement. Restriction to a row removes unused number codes and only finitely many other exceptions. Finitely many low levels together contain finitely many labels in that row.
+* [PRelative](lean/PRelative.lean) verifies Theorem 2.2. The same injection is chosen before quantifying over all measurable subequivalence relations. The choice at index n belongs to level n+1. [PSeparation](lean/PSeparation.lean) also checks that intersections with rows recognize the subrelation and gives a counterexample to using only the first power of a graph. [PFamily](lean/PFamily.lean) treats compactness and independence, including the all-negative pattern.
+* The [proof map](lean/README.md) gives commands to reproduce the [clean build](lean/verification.txt). All 15 modules were compiled with Lean 4.19.0 and warnings treated as errors. The record checks `#print axioms` for each of 110 named proofs. Only `propext`, `Classical.choice` and `Quot.sound` occur. The record's SHA-256 is `68e24875316f9c9708465c9d4342e0ca00ae299050d500158c6bab57cb1368df`.
+
+The finite checks below are unchanged from version 1.0. Their first-stage graphs may have degree two. This wider test range still contains the reciprocal first-stage graphs, which have degree at most one.
 
 ## Source and scope
 
 * [Coskey and Schneider, Cardinal characteristics and countable Borel equivalence relations](https://doi.org/10.1002/malq.201400111), Definition 4.6, the discussion following Figure 4, and Proposition 7.2. The [preprint](https://arxiv.org/abs/1103.2312v4) contains the same definitions and statement. The previous implication is from hyperfiniteness to property p. The converse is Theorem 1.1 of the present paper.
-* [Kechris, Solecki and Todorcevic, Borel chromatic numbers](https://doi.org/10.1006/aima.1998.1771), Proposition 4.6, supplies the bounded degree coloring. The proof needs a proper coloring of the graph power at the level being tested.
+* [Kechris, Solecki and Todorcevic, Borel chromatic numbers](https://doi.org/10.1006/aima.1998.1771), Proposition 4.6, gives the bounded-degree coloring used in version 1.0. Version 2.0 constructs a proper coloring of the graph power directly.
 * [Jackson, Kechris and Louveau, Countable Borel equivalence relations](https://doi.org/10.1142/S0219061302000138), Definitions 2.11 and 2.12. Our convention is their 1-amenability, with ordinary convergence for each related pair. The broader filter convention mentioned after their Definition 2.12 lies outside this paper. [Elek and Timár](https://arxiv.org/abs/2408.12565v5) study a uniform notion for bounded degree graphs. The random finite relations here impose no common diameter bound or uniform rate.
 * The questions whether Borel boundedness implies hyperfiniteness or Borel amenability implies hyperfiniteness are left open. The weighted hypothesis requires one finite bound for all pairwise upper limits.
 
