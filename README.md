@@ -56,4 +56,4 @@ First public commit `b3820c9c4856e832ccdb4e06ea85c786165493de`. Version 2.0 repl
 
 Run XeLaTeX twice on `paper.tex`. The source uses Times New Roman and TeX Gyre Termes Math. The acknowledgment describes Astra's role in the research and preparation of the paper.
 
-PDF SHA-256 `3265baad460ba0856892ec212819cd415aabd282083cc8850b4053ec03d7defd`
+PDF SHA-256 `619e13c08f4c8729242fc230dc46d6d7738f9f4fd1c158e059307d2d2ce31c46`

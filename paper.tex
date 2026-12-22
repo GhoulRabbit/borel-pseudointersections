@@ -43,7 +43,7 @@
 \noindent\textbf{Abstract.}
 We prove that the Borel pseudointersection property of Coskey and Schneider characterizes hyperfiniteness of countable Borel equivalence relations. A single compact independent family suffices. For each ambient relation we assign one member to each point, once for all its Borel subequivalence relations. A subrelation is hyperfinite precisely when its classes admit Borel pseudointersections that agree modulo finite sets. The pseudointersection tests are formalized in Lean from measurable enumerations of the classes. For the same input, asymptotically equal probability distributions characterize Borel amenability. We give a sufficient condition for passing from distributions to point choices. The cost of moving mass is weighted by the size of the finite set it describes, and a uniform finite bound on the limiting cost suffices. The proof counts disjoint blocks on a path. We also show that Borel boundedness implies the tower property of Coskey and Schneider.
 
-\section{Choices on a countable class}
+\section{Borel pseudointersections and hyperfiniteness}
 
 A countable family of infinite subsets of $\N$ is \emph{centered} if every finite subfamily has infinite intersection. Writing the family as $A_1,A_2,\ldots$, choose
 \[
@@ -418,7 +418,9 @@ The \href{https://github.com/GhoulRabbit/borel-pseudointersections/tree/v2.0/lea
 The formalization codes labels injectively by natural numbers. Unused numbers belong to no row. Restricting a pseudointersection to its row removes at most finitely many numbers and hence removes all unused codes. The \href{https://github.com/GhoulRabbit/borel-pseudointersections/blob/v2.0/lean/verification.txt}{verification record} gives the dependencies of the named proofs. The \href{https://github.com/GhoulRabbit/borel-pseudointersections/tree/b3820c9c4856e832ccdb4e06ea85c786165493de}{first version} used partial injections to construct the graphs and invoked the bounded-degree coloring theorem directly.
 
 \Needspace{25\baselineskip}\section*{Acknowledgment}
-I thank Astra, the AI assistant in OpenAI Codex, for finding the question in Coskey and Schneider's diagram and developing the arguments in this paper. Astra devised the coloring construction, extended it to subrelations and probability distributions, and found the block estimate. The same argument sharpened the result when Astra noticed that counting only the first $N$ blocks removes a moment assumption. Astra also carried out the literature search, checked the proofs in separate passes, and drafted and revised the manuscript. For this revision Astra replaced the partial injections by mutual occurrences in a single enumeration, gave the direct coloring argument and wrote and checked the Lean proofs.
+I thank Astra, an AI assistant from OpenAI, for identifying the problem in Coskey and Schneider's diagram and developing the proofs.
+
+Astra devised the coloring construction, extended it to subrelations and probability distributions, and found the block estimate. The same argument sharpened the result when Astra noticed that counting only the first $N$ blocks removes a moment assumption. Astra also reviewed the literature, checked the proofs in separate passes, and drafted and revised the manuscript. For this revision Astra replaced the partial injections by mutual occurrences in a single enumeration, gave the direct coloring argument and wrote and checked the Lean proofs.
 
 \begin{thebibliography}{9}
 
