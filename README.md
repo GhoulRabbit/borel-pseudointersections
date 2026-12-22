@@ -4,7 +4,7 @@ Zirun Nie, Qiuzhen College, Tsinghua University · 16 December 2026 · Version 2
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Lean proofs](lean/README.md) · [Proof checks and scope](verification.md)
 
-## The question
+## Original problem
 
 Does the Borel pseudointersection property characterize hyperfinite countable Borel equivalence relations? Coskey and Schneider introduced property p in [Definition 4.6](https://arxiv.org/abs/1103.2312v4) and asked in the discussion following Figure 4 which properties in their diagram characterize hyperfiniteness. Their Proposition 7.2 gives the implication from hyperfiniteness.
 
@@ -24,7 +24,7 @@ Theorems 1.1 and 2.2 hold on any countably separated measurable space equipped w
 
 The [proof map](lean/README.md) gives the statements, hypotheses and reproduction commands. The [verification record](lean/verification.txt) lists the source hashes and axiom dependencies for all 110 named proofs in 15 modules.
 
-## 中文检索入口
+## 问题与主要结论
 
 **可数 Borel 等价关系的伪交性质与超有限性**
 
@@ -54,6 +54,6 @@ First public commit `b3820c9c4856e832ccdb4e06ea85c786165493de`. Version 2.0 repl
 
 ## Rebuilding the PDF
 
-Run XeLaTeX twice on `paper.tex`. The source uses Times New Roman and TeX Gyre Termes Math. The acknowledgment describes Astra's role in the research and preparation of the paper.
+Run XeLaTeX twice on `paper.tex`. The source uses Times New Roman and TeX Gyre Termes Math. The acknowledgment describes the work of Astra, an AI assistant from OpenAI, on the research and writing.
 
 PDF SHA-256 `619e13c08f4c8729242fc230dc46d6d7738f9f4fd1c158e059307d2d2ce31c46`
