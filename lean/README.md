@@ -2,7 +2,7 @@
 
 The Lean files prove the equivalences in Theorems 1.1 and 2.2 of the [paper](../paper.pdf), starting from a measurable enumeration of the ambient equivalence classes. They include the colorings, component bound, compactness and independence of the tests, and measurability of the choices. All declarations listed here are in the namespace `Pseudo`.
 
-## What is supplied
+## Measurable spaces and hypotheses
 
 * The space `X` is a type with `MeasurableSpace X` and `MeasurableSpace.CountablySeparated X`. The latter means that countably many measurable sets separate points. The relation `E` is an equivalence relation.
 * In [PBridge](PBridge.lean), `PartialListing E` consists of countably many measurable domains with measurable maps on them. A pair belongs to `E` exactly when it belongs to one of their graphs. This is the conclusion of Lusin–Novikov needed for a countable Borel equivalence relation on a standard Borel space. The proof of Lusin–Novikov is external. The maps need not be injective or have disjoint graphs. `PartialListing.total` extends them by the identity.
