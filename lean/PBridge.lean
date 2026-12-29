@@ -24,17 +24,17 @@ structure PartialListing (E : X → X → Prop) where
 
 def PartialListing.total (d : PartialListing E) (he : Equivalence E) : Listing E where
   enum i x := if h : x ∈ d.dom i then d.map i ⟨x,h⟩ else x
-  meas i := (d.map_meas i).dite measurable_subtype_coe (d.dom_meas i)
+  meas i := (d.map_meas i).dite measurable_subtypeVal (d.dom_meas i)
   all x y := by
     constructor
     · intro h
       obtain ⟨i,hi,e⟩ := (d.graph x y).mp h
-      exact ⟨i,by rw [dif_pos hi]; exact e⟩
+      exact ⟨i,by rw [dite_eq_left hi]; exact e⟩
     · rintro ⟨i, rfl⟩
       by_cases hi : x ∈ d.dom i
-      · rw [dif_pos hi]
+      · rw [dite_eq_left hi]
         exact (d.graph _ _).mpr ⟨i, hi, rfl⟩
-      · rw [dif_neg hi]
+      · rw [dite_eq_right hi]
         exact he.refl _
 
 abbrev InfSet := {s : Set ℕ // s.Infinite}
@@ -70,12 +70,12 @@ theorem cs_equiv : CSProperty E ↔ PropertyP E := by
     have mp : Measurable φ := measurable_pi_iff.mpr fun i => (hm i).subtype_mk
     obtain ⟨ψ,mψ,hψ,hrow⟩ := h φ mp
       (fun x y hxy => (lift_range (φ x) (φ y)).mpr (ha hxy)) hc
-    exact ⟨fun x => (ψ x).val,measurable_subtype_coe.comp mψ,
+    exact ⟨fun x => (ψ x).val,measurable_subtypeVal.comp mψ,
       fun x => (ψ x).property,hrow,hψ⟩
   · intro h φ mp ha hc
     let A := fun i x => (φ x i).val
     have hm (i : ℕ) : Measurable (A i) :=
-      measurable_subtype_coe.comp ((measurable_pi_apply i).comp mp)
+      measurable_subtypeVal.comp ((measurable_pi_apply i).comp mp)
     obtain ⟨P,hP,hi,hrow,hψ⟩ := h A hm hc
       (fun x y hxy => (lift_range (φ x) (φ y)).mp (ha hxy))
     exact ⟨fun x => ⟨P x,hi x⟩,hP.subtype_mk,hψ,hrow⟩

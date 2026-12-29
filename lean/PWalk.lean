@@ -109,7 +109,7 @@ theorem Patch.grow {s : Finset X} (hs : Sym G) (p : Patch G x s)
   classical
   obtain ⟨y, ⟨n, h⟩, hy⟩ := out
   obtain ⟨v, hv, w, hw, hvw⟩ := h.boundary p.root hy
-  have size := Finset.card_insert_of_not_mem hw
+  have size := Finset.card_insert_of_notMem hw
   refine ⟨insert w s, size, Finset.mem_insert_of_mem p.root, ?_, ?_⟩
   · intro u hu
     rcases Finset.mem_insert.mp hu with rfl | hu

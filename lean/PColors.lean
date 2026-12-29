@@ -47,7 +47,7 @@ theorem candidates (m k : ℕ) :
       exact (hs g (Finset.mem_product.mp h).2).comp (e.meas i)
     · have card : p.card = m * s.card := by
         unfold p
-        simpa only [Finset.card_range] using Finset.card_product (Finset.range m) s
+        simpa only [Finset.card_range] using! Finset.card_product (Finset.range m) s
       have hk : 0 < (m+1)^k := Nat.pow_pos (Nat.succ_pos _)
       refine (Finset.card_insert_le _ _).trans ?_
       refine (Nat.add_le_add_right (Finset.card_image_le.trans card.le) 1).trans ?_

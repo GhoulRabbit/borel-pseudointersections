@@ -74,7 +74,7 @@ theorem tight_small (hn : 0 < n) (x : X) : Small (Tight R n) n x := by
     rcases hxy with rfl | ⟨i,hi,hri,hsi⟩
     · exact (r.equiv k).refl _
     · exact r.inc (Nat.le_findGreatest (P := ok) hi hsi) hri
-  · refine ⟨{x}, by simpa using hn, ?_⟩
+  · refine ⟨{x}, by simpa using (Nat.succ_le_of_lt hn), ?_⟩
     intro y hxy
     rcases hxy with rfl | ⟨i,hi,_,hsi⟩
     · exact Finset.mem_singleton_self _

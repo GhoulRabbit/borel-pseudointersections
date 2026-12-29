@@ -4,6 +4,8 @@ Zirun Nie, Qiuzhen College, Tsinghua University · 16 December 2026 · Version 2
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Lean proofs](lean/README.md) · [Proof checks and scope](verification.md)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/borel-pseudointersections/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/borel-pseudointersections/tree/4ff80ec1f4eacab65525f17f5d462feca28a5fb1). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Original problem
 
 Does the Borel pseudointersection property characterize hyperfinite countable Borel equivalence relations? Coskey and Schneider introduced property p in [Definition 4.6](https://arxiv.org/abs/1103.2312v4) and asked in the discussion following Figure 4 which properties in their diagram characterize hyperfiniteness. Their Proposition 7.2 gives the implication from hyperfiniteness.
@@ -22,7 +24,7 @@ Joining each point to its first m listed values could give one vertex infinitely
 
 Theorems 1.1 and 2.2 hold on any countably separated measurable space equipped with a measurable enumeration of the ambient classes. The Lean proofs start with the partial maps supplied by Lusin–Novikov. They construct the finite colorings, verify compactness and independence of the family, and prove both equivalences, including exclusion across different subrelation classes. The proof of Lusin–Novikov itself and Sections 3–5 on probability distributions, weighted discrepancies and towers are outside the formalization.
 
-The [proof map](lean/README.md) gives the statements, hypotheses and reproduction commands. The [verification record](lean/verification.txt) lists the source hashes and axiom dependencies for all 110 named proofs in 15 modules.
+The [proof map](lean/README.md) gives the statements, hypotheses and reproduction commands. The [verification record](lean/verification-4.37.1.json) lists the source hashes and axiom dependencies for all 110 named proofs in 15 modules.
 
 ## 问题与主要结论
 

@@ -53,7 +53,7 @@ theorem accept_exists (hc : Centered A)
     (ha : ∀ ⦃x y⦄, E x y → Set.range (fun i => A i x) = Set.range (fun i => A i y))
     (n : ℕ) (x : X) : ∃ k, accept R A n x k := by
   let D := {y // R n x y} × Fin n
-  letI : Fintype {y // R n x y} := (r.finite n x).fintype
+  let : Fintype {y // R n x y} := (r.finite n x).fintype
   have findIndex (d : D) : ∃ j, A j x = A d.2.val d.1.val := by
     change A d.2.val d.1.val ∈ Set.range (fun i => A i x)
     rw [ha (r.sub d.1.property)]

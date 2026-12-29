@@ -40,7 +40,7 @@ def paint (x : X) := stage s r (r x + 1) x
 
 theorem painted (x : X) : paint s r x = fresh s (stage s r (r x)) x := by
   unfold paint
-  rw [stage, if_pos rfl]
+  rw [stage, ite_eq_left rfl]
 
 theorem bound (x : X) : paint s r x ≤ s.card := by
   rw [painted]
@@ -53,7 +53,7 @@ theorem stable (x : X) {n : ℕ} (h : r x < n) : stage s r n x = paint s r x := 
     by_cases he : r x = n
     · subst n
       rfl
-    rw [stage, if_neg he]
+    rw [stage, ite_eq_right he]
     exact ih (by omega)
 
 theorem avoids {x y : X} (lt : r y < r x) (neighbor : ∃ f ∈ s, f x = y) :

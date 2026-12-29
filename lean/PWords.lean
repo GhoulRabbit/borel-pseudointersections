@@ -54,7 +54,7 @@ def row (z : Stream) : Set ℕ :=
 
 theorem pack_mem {z : Stream} {m : ℕ} {s : Finset ℕ} :
     pack m s ∈ row z ↔ s ⊆ palette m ∧ s.card ≤ m ∧ code z m ∈ s := by
-  simp only [row, Set.mem_setOf_eq, level_pack]
+  simp only [row, Set.mem_ofPred_eq, level_pack]
   constructor
   · rintro ⟨t, h, ht⟩
     rwa [pack_eq h]
@@ -82,7 +82,7 @@ theorem row_meas {v : X → Stream} (hv : Measurable v) :
   apply measurable_set_iff.mpr
   intro k
   unfold row
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   apply Measurable.exists
   intro s
   exact measurable_const.and (measurable_const.and (measurable_const.and

@@ -36,14 +36,33 @@ Rows of an input sequence are indexed from zero. The sequence of point choices u
 
 Sections 3–5 on probability distributions, weighted discrepancies and towers are proved in the manuscript and are outside the scope of these files. The finite computations in the repository are separate tests. The Lean proofs use ordinary classical mathematics.
 
-## Reproduction
+## Lean 4.37.1
 
-Use Lean 4.19.0, the [pinned mathlib revision](lakefile.toml) and Python 3.10 or later. In this directory run
+15 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 4 declarations now depend on `Classical.choice`.
+
+* `Pseudo.Listing.eventuallyLink`
+* `Pseudo.Listing.gateInc`
+* `Pseudo.Small.transfer`
+* `Pseudo.tight_mono`
+
+The following 3 declarations no longer depend on `propext`.
+
+* `Pseudo.Listing.keepInc`
+* `Pseudo.Listing.keepSym`
+* `Pseudo.tail_equiv`
+
+103 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake env python verify.py --jobs 1 --report rerun.txt
+python verify-4.37.1.py
 ```
 
-The [verifier](verify.py) recompiles all 15 local modules into an empty object directory, treats warnings as errors, and checks the output of `#print axioms` for all 110 named proofs. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. Compare the [verification record](verification.txt) with the fresh report. The source hashes use LF line endings.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/borel-pseudointersections/tree/4ff80ec1f4eacab65525f17f5d462feca28a5fb1).
